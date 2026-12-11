@@ -1,0 +1,30 @@
+// Deutsch Hřiště – nastavení pro Cloudflare (čte ho Cloudflare při každém nahrání na GitHub)
+{
+  // ⬇ Název musí být STEJNÝ jako název vašeho Workeru v Cloudflaru
+  "name": "deutsch-hriste",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-09-01",
+
+  // stránka aplikace = složka public (index.html)
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+
+  // databáze s úpravami učitelů
+  "kv_namespaces": [
+    // ⬇ Sem vložte ID vaší KV databáze (Storage & databases → Workers KV → sloupec ID)
+    { "binding": "DH_DATA", "id": "SEM_VLOZTE_ID_KV_DATABAZE" }
+  ],
+
+  // živé hry na mobilech
+  "durable_objects": {
+    "bindings": [ { "name": "LIVE", "class_name": "LiveGame" } ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["LiveGame"] }
+  ],
+
+  "observability": { "enabled": true }
+}
