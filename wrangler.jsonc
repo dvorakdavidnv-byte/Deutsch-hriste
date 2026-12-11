@@ -15,7 +15,7 @@
   // databáze s úpravami učitelů
   "kv_namespaces": [
     // ⬇ Sem vložte ID vaší KV databáze (Storage & databases → Workers KV → sloupec ID)
-    { "binding": "DH_DATA", "id": "SEM_VLOZTE_ID_KV_DATABAZE" }
+    { "binding": "DH_DATA", "id": "6cf7624d154a4f4084fbe46119053ed0" }
   ],
 
   // živé hry na mobilech
